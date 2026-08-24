@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TaskFlow, um painel simples para organizar tarefas e prioridades.">
+  <title>TaskFlow | Organize seu fluxo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#top" aria-label="TaskFlow início">
+        <span class="brand-mark">✓</span>
+        <span>task<span>flow</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a class="nav-item active" href="#top"><span>▦</span> Visão geral</a>
+        <a class="nav-item" href="#tasks"><span>□</span> Minhas tarefas</a>
+        <a class="nav-item" href="#focus"><span>◷</span> Foco</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="tip-card"><span>✦</span><strong>Pequenos passos.</strong><p>Grandes entregas começam com uma tarefa clara.</p></div>
+        <button class="profile" type="button"><span class="avatar">AS</span><span><strong>Alex Silva</strong><small>Plano pessoal</small></span><span class="more">•••</span></button>
+      </div>
+    </aside>
+
+    <main class="main-content" id="top">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">✓</span> task<span>flow</span></div>
+        <div class="top-actions"><button class="icon-button" id="themeToggle" type="button" aria-label="Alternar tema">☼</button><button class="avatar small" type="button">AS</button></div>
+      </header>
+
+      <section class="welcome-row">
+        <div><p class="eyebrow">SEGUNDA-FEIRA, 24 DE AGOSTO</p><h1>Bom dia, Alex <span>✦</span></h1><p class="subtitle">Aqui está o que está acontecendo com seus projetos.</p></div>
+        <button class="primary-button" id="openModal" type="button"><span>+</span> Nova tarefa</button>
+      </section>
+
+      <section class="stats-grid" aria-label="Resumo das tarefas">
+        <article class="stat-card"><div class="stat-icon blue">▣</div><div><span>Total de tarefas</span><strong id="totalCount">0</strong></div><small class="trend">Neste espaço</small></article>
+        <article class="stat-card"><div class="stat-icon green">✓</div><div><span>Concluídas</span><strong id="doneCount">0</strong></div><small class="trend positive">↑ <span id="completionRate">0%</span> do total</small></article>
+        <article class="stat-card"><div class="stat-icon orange">!</div><div><span>Alta prioridade</span><strong id="highCount">0</strong></div><small class="trend warning">Atenção necessária</small></article>
+        <article class="stat-card progress-card"><div><span>Progresso semanal</span><strong id="progressLabel">0%</strong></div><div class="progress-track"><div class="progress-bar" id="progressBar"></div></div><small>Continue nesse ritmo</small></article>
+      </section>
+
+      <section class="content-grid" id="tasks">
+        <div class="tasks-panel panel">
+          <div class="panel-heading"><div><h2>Suas tarefas</h2><p>Organize o trabalho e mantenha o foco.</p></div><button class="text-button" id="clearDone" type="button">Limpar concluídas</button></div>
+          <div class="toolbar"><div class="tabs" role="tablist"><button class="tab active" data-filter="all" type="button">Todas <b id="allTabCount">0</b></button><button class="tab" data-filter="active" type="button">Em andamento <b id="activeTabCount">0</b></button><button class="tab" data-filter="done" type="button">Concluídas <b id="doneTabCount">0</b></button></div><label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar tarefa..." aria-label="Buscar tarefa"></label></div>
+          <div class="task-list" id="taskList"></div>
+          <div class="empty-state" id="emptyState" hidden><span>✓</span><strong>Nada por aqui</strong><p>Adicione uma tarefa ou ajuste seus filtros.</p></div>
+        </div>
+        <aside class="side-column" id="focus">
+          <div class="focus-card panel"><div class="panel-heading compact"><div><h2>Seu foco</h2><p>Tempo bem investido.</p></div><span class="focus-dot"></span></div><div class="focus-time">25<span>min</span></div><p class="focus-copy">Uma sessão curta para avançar na tarefa mais importante.</p><button class="secondary-button" id="focusButton" type="button"><span>▶</span> Começar foco</button></div>
+          <div class="quote-card"><span>“</span><p>Clareza é o primeiro passo para a produtividade.</p><small>— James Clear</small></div>
+        </aside>
+      </section>
+      <footer><span>TaskFlow</span><span>Feito para organizar o que importa.</span></footer>
+    </main>
+  </div>
+
+  <dialog id="taskModal"><form method="dialog" id="taskForm"><div class="modal-header"><div><p class="eyebrow">NOVA ENTREGA</p><h2>Adicionar tarefa</h2></div><button class="close-button" value="cancel" aria-label="Fechar">×</button></div><label>Título<input name="title" id="titleInput" required maxlength="80" placeholder="Ex.: Revisar proposta do projeto"></label><label>Projeto<select name="project"><option>Website</option><option>Marketing</option><option>Planejamento</option><option>Pessoal</option></select></label><div class="form-row"><label>Prioridade<select name="priority"><option value="medium">Média</option><option value="high">Alta</option><option value="low">Baixa</option></select></label><label>Prazo<input type="date" name="dueDate"></label></div><div class="modal-actions"><button class="secondary-button" value="cancel" type="button" id="cancelModal">Cancelar</button><button class="primary-button" value="default" type="submit">Adicionar tarefa</button></div></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
